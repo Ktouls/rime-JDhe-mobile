@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""按仓库当前内容重建 v9.3 手机端通用发布包。
+"""按仓库当前内容重建 v9.3.1 手机端通用发布包。
 
 通用版（main 分支）：方案自包含 radical_pinyin，不含 CyIME 专属文件，
 附 clients/ 各端字体补丁。CyIME 专属包请切到 cyime 分支打包。
 
 输出：
-    JDhe-通用-v9.3.zip  → JDhe-通用-v9.3/
-    jde-9.3.zip         → jde-9.3/           （方案商店包）
+    JDhe-mobile-v9.3.1.zip → JDhe-mobile-v9.3.1/
+    jde-9.3.1.zip          → jde-9.3.1/        （方案商店包）
 """
 import os
 import sys
@@ -50,8 +50,8 @@ FILES = [
 ]
 
 PACKAGES = [
-    ("JDhe-通用-v9.3.zip", "JDhe-通用-v9.3"),
-    ("jde-9.3.zip", "jde-9.3"),
+    ("JDhe-mobile-v9.3.1.zip", "JDhe-mobile-v9.3.1"),
+    ("jde-9.3.1.zip", "jde-9.3.1"),
 ]
 
 

@@ -3,15 +3,15 @@
 > 本仓库是 **[rimeinn/rime-JDhe](https://github.com/rimeinn/rime-JDhe)**（GPL-3.0，码表作者：简单）的**移动端通用适配版**。
 > 保留上游全部打字核心（9.3.0 码表、魔然 Lua 引擎、小鹤飞键、OpenCC 实时拆分），做成**不依赖任何单一客户端内置资源**的自包含方案，可导入几乎所有基于 librime 的手机输入法。
 
-[![Release](https://img.shields.io/github/v/release/Ktouls/rime-JDhe-CyIME?label=release)](https://github.com/Ktouls/rime-JDhe-CyIME/releases)
+[![Release](https://img.shields.io/github/v/release/Ktouls/rime-JDhe-mobile?label=release)](https://github.com/Ktouls/rime-JDhe-mobile/releases)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 [![Fork of rime-JDhe](https://img.shields.io/badge/fork-rimeinn%2Frime--JDhe-informational)](https://github.com/rimeinn/rime-JDhe)
 
 | 用途 | 链接 |
 |---|---|
-| 一键取方案 | 本页绿色 `Code` → `Download ZIP`（或 [Releases](https://github.com/Ktouls/rime-JDhe-CyIME/releases) 的 `jde-9.3.zip`） |
+| 一键取方案 | 本页绿色 `Code` → `Download ZIP`（或 [Releases](https://github.com/Ktouls/rime-JDhe-mobile/releases) 的 `jde-9.3.1.zip`） |
 | 各客户端适配 | [clients/README.md](clients/README.md) |
-| CyIME 专属分支 | [`cyime`](https://github.com/Ktouls/rime-JDhe-CyIME/tree/cyime)（保留旧的 CyIME 专属布局） |
+| CyIME 专属分支 | [`cyime`](https://github.com/Ktouls/rime-JDhe-mobile/tree/cyime)（保留旧的 CyIME 专属布局） |
 | 上游原版（桌面） | [rimeinn/rime-JDhe](https://github.com/rimeinn/rime-JDhe) |
 
 ---
@@ -48,7 +48,7 @@
 
 ## 二、安装（通用步骤）
 
-1. 下载本仓库 ZIP（或 Release 里的 `jde-9.3.zip`）并**解压**。
+1. 下载本仓库 ZIP（或 Release 里的 `jde-9.3.1.zip`）并**解压**。
 2. 把解压出的**全部内容**（`*.schema.yaml`、`*.dict.yaml`、`cn_dicts/`、`lua/`、`opencc/`、`fonts/`、`other/`、`clients/`）复制到你所用客户端的 **Rime 用户目录**（不要保留 ZIP 外层文件夹，也不要只放 ZIP）。
 3. 按你的客户端配置**注释字体**：见 [clients/README.md](clients/README.md)。只放对应客户端那一个补丁文件，不要把所有客户端补丁一起塞进去。
 4. 在客户端里点**重新部署**。首次编译全量整句词库（约 80 MB）需数十秒，期间无进度条属正常，请勿强杀进程。
