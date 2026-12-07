@@ -2,11 +2,14 @@
 """按仓库当前内容重建 v9.3 手机端通用发布包。
 
 通用版（main 分支）：方案自包含 radical_pinyin，不含 CyIME 专属文件，
-附 clients/ 各端字体补丁。CyIME 专属包请切到 cyime 分支打包。
+附 clients/ 各端字体补丁。此脚本只打通用包。
+
+注意：jde-9.3.zip 是 **CyIME 专用包**，内容来自 cyime 分支
+（含 xime.custom.yaml、README_CyIME.md、fonts/xime.custom.snippet.yaml），
+请用 cyime 分支的 make_release_zip.py 打包，不要用本脚本打出同名通用包。
 
 输出：
     JDhe-mobile-v9.3.zip → JDhe-mobile-v9.3/
-    jde-9.3.zip          → jde-9.3/          （方案商店包）
 """
 import os
 import sys
@@ -51,7 +54,6 @@ FILES = [
 
 PACKAGES = [
     ("JDhe-mobile-v9.3.zip", "JDhe-mobile-v9.3"),
-    ("jde-9.3.zip", "jde-9.3"),
 ]
 
 

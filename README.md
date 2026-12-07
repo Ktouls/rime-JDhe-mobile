@@ -9,7 +9,8 @@
 
 | 用途 | 链接 |
 |---|---|
-| 一键取方案 | 本页绿色 `Code` → `Download ZIP`（或 [Releases](https://github.com/Ktouls/rime-JDhe-mobile/releases) 的 `jde-9.3.zip`） |
+| 一键取方案 | 本页绿色 `Code` → `Download ZIP`（或 [Releases](https://github.com/Ktouls/rime-JDhe-mobile/releases) 的 `JDhe-mobile-v9.3.zip`） |
+| CyIME 专用包 | [Releases](https://github.com/Ktouls/rime-JDhe-mobile/releases) 的 `jde-9.3.zip`（CyIME 专属，含防方框字体配置） |
 | 各客户端适配 | [clients/README.md](clients/README.md) |
 | CyIME 专属分支 | [`cyime`](https://github.com/Ktouls/rime-JDhe-mobile/tree/cyime)（保留旧的 CyIME 专属布局） |
 | 上游原版（桌面） | [rimeinn/rime-JDhe](https://github.com/rimeinn/rime-JDhe) |
@@ -48,7 +49,7 @@
 
 ## 二、安装（通用步骤）
 
-1. 下载本仓库 ZIP（或 Release 里的 `jde-9.3.zip`）并**解压**。
+1. 下载本仓库 ZIP（或 Release 里的 `JDhe-mobile-v9.3.zip`；CyIME 用户可用 `jde-9.3.zip`）并**解压**。
 2. 把解压出的**全部内容**（`*.schema.yaml`、`*.dict.yaml`、`cn_dicts/`、`lua/`、`opencc/`、`fonts/`、`other/`、`clients/`）复制到你所用客户端的 **Rime 用户目录**（不要保留 ZIP 外层文件夹，也不要只放 ZIP）。
 3. 按你的客户端配置**注释字体**：见 [clients/README.md](clients/README.md)。只放对应客户端那一个补丁文件，不要把所有客户端补丁一起塞进去。
 4. 在客户端里点**重新部署**。首次编译全量整句词库（约 80 MB）需数十秒，期间无进度条属正常，请勿强杀进程。
