@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""按仓库当前内容重建 v9.3 发布包（两者同源，仅顶层目录名不同）。
+"""按仓库当前内容重建 v9.3 手机端通用发布包。
 
-旧包 JDhe-CyIME-v9.3.zip / jde-9.3.zip 是 11-24 打的，之后有 4 次提交
-（oiz 修复、商店收录适配、命名调整、oyy 修复），因此必须重打而不是重传。
+通用版（main 分支）：方案自包含 radical_pinyin，不含 CyIME 专属文件，
+附 clients/ 各端字体补丁。CyIME 专属包请切到 cyime 分支打包。
 
-文件清单与旧包严格一致（29 项），顶层目录名按包区分：
-    JDhe-CyIME-v9.3.zip  → JDhe-CyIME-v9.3/
-    jde-9.3.zip          → jde-9.3/
+输出：
+    JDhe-通用-v9.3.zip  → JDhe-通用-v9.3/
+    jde-9.3.zip         → jde-9.3/           （方案商店包）
 """
 import os
 import sys
@@ -14,8 +14,7 @@ import zipfile
 
 REPO = "/workspace/rime-JDhe-CyIME"
 FILES = [
-    "README_CyIME.md",
-    "xime.custom.yaml",
+    "README.md",
     "jde.schema.yaml",
     "jde_fixed.schema.yaml",
     "jde_fixed.dict.yaml",
@@ -23,6 +22,8 @@ FILES = [
     "jdh_sentence.dict.yaml",
     "jde_pinyin.schema.yaml",
     "jde.dict.yaml",
+    "radical_pinyin.schema.yaml",
+    "radical_pinyin.dict.yaml",
     "cn_dicts/jde/jde.dict.yaml",
     "cn_dicts/jde/jde_ext.dict.yaml",
     "cn_dicts/my_user.dict.yaml",
@@ -43,11 +44,13 @@ FILES = [
     "opencc/jdh_cf.json",
     "opencc/jdh_cf.ocd2",
     "fonts/ChaiPUA.ttf",
-    "fonts/xime.custom.snippet.yaml",
+    "clients/README.md",
+    "clients/trime.custom.yaml",
+    "clients/xime.custom.yaml",
 ]
 
 PACKAGES = [
-    ("JDhe-CyIME-v9.3.zip", "JDhe-CyIME-v9.3"),
+    ("JDhe-通用-v9.3.zip", "JDhe-通用-v9.3"),
     ("jde-9.3.zip", "jde-9.3"),
 ]
 
@@ -75,6 +78,9 @@ def main():
             print(f"   含『①\\toyy』= {ok}")
             if not ok:
                 raise SystemExit("打包结果缺少 oyy 的 ①，中止")
+            # 通用版必须自带 radical_pinyin
+            for rel in ("radical_pinyin.schema.yaml", "radical_pinyin.dict.yaml"):
+                assert z.read(top + "/" + rel), rel
 
 
 if __name__ == "__main__":

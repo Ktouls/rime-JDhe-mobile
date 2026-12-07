@@ -1,6 +1,8 @@
-# 简单鹤（jde）· CyIME v9.3 —— rime-JDhe 安卓适配主方案
+# 简单鹤（jde）v9.3 —— Rime 通用方案（全客户端）
 # 同步 rimeinn/rime-JDhe v9.3 码表 (jde_fixed) + 魔然 Lua (固词/出简让全/简快码提示/置顶造词)
 # + 清洗后全量整句与飞键 (jdh_sentence) + 官方 OpenCC 拆分滤镜 + 反引号反查与部件拆字
+# 适用：CyIME / Trime(同文) / Hamster(仓) / iRime / 小企鹅(FCitx5 Android) 等所有 Rime 客户端
+# 本方案自包含全部依赖（含 radical_pinyin 部件拆字），不依赖任何单一客户端的内置资源。
 
 schema:
   schema_id: jde
@@ -159,8 +161,7 @@ pinyin_lookup:
   enable_user_dict: false
   tips: 简单鹤反查
 
-# 部件拆字反查（调用 CyIME 内置 radical_pinyin）
-# 部件拆字反查（复用 CyIME 自带的 radical_pinyin 方案，词典与编译产物均来自内置，不随包分发）
+# 部件拆字反查（本包自带 radical_pinyin 方案与词典，跨客户端通用）
 radical_lookup:
   tag: radical_lookup
   prefix: 'oiz'
