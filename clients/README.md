@@ -27,7 +27,33 @@
 | 仓输入法 Hamster (iOS) | `.hskin` 皮肤包 `fontFace` | 把 `ChaiPUA.ttf` 放进皮肤包 `fonts/`，在皮肤 `config.yaml` 顶层写 `fontFace: [{url: "ChaiPUA.ttf"}]`。这是**全局字体**，候选正文也会被换成该字体；注意 `fontWeight` 匹配，否则回退系统字体 |
 | iRime (iOS) | 全局 `style.font_name` | 主题参考 Trime 但只支持部分参数，未见独立 `comment_font`。只能设全局字体名，能否指向主题内自带 TTF 未证实 |
 | Fcitx5 for Android + Rime 插件 | fcitx5 前端主题 | 候选栏由 fcitx5 前端绘制，librime 的字体字段不生效；字体在 fcitx5 主题/前端设置里调 |
-| Foxy 小狐狸 | 前端 `frontend/fonts`、`frontend/themes` | librime 1.18.0 内核、可装第三方方案，但候选栏由自有前端渲染，方案层字体字段不生效；需等其前端支持 |
+| Foxy 小狐狸 | 前端 `foxy_frontend.xml` 的 `font_families_candidate_comment` | **已验证可用**，见下方「Foxy 小狐狸 · 已验证」一节；字体放 `frontend/fonts/`，不走 Rime 目录 |
+
+## Foxy 小狐狸 · 已验证（2026-12，v0.0.1）
+
+Foxy 是 librime 内核、能装第三方方案，但**候选栏由自有前端渲染，完全不读 Rime 用户目录里的字体**。字根显示成方框时按下面做（已实机验证有效）：
+
+1. **放字体**：把方案自带的 `fonts/ChaiPUA.ttf` 复制到 Foxy 前端字体目录
+   `/sdcard/Android/data/com.fxliang.foxy/files/foxy/frontend/fonts/ChaiPUA.ttf`。
+   注意不是 Rime 目录 `.../rime/<方案>/fonts/`——放那里没用。
+
+2. **设注释字体**：Foxy 的字体设置存在
+   `/data/data/com.fxliang.foxy/shared_prefs/foxy_frontend.xml`（需 root），加入：
+   ```xml
+   <string name="font_families_candidate_comment">file:ChaiPUA.ttf
+default</string>
+   <string name="font_families_candidate_window_comment">file:ChaiPUA.ttf
+default</string>
+   ```
+   不 root 也可以走 GUI：Foxy 设置 → 主题/字体设置 → 候选注释字体，选 `file:ChaiPUA.ttf`。
+   `file:` 前缀 + 文件名（含扩展名）是 Foxy 对前端字体目录里字体的固定引用格式；保留 `default` 作后备。
+
+3. **重启输入法**：`am force-stop com.fxliang.foxy`（或在系统设置里停用再启用 Foxy），让字体缓存失效。
+
+4. **验证**：打一个会出字根注释的编码（如 `jb`），候选注释里的字根不再是方框即成功。
+   可用 `grep ChaiPUA /proc/$(pidof com.fxliang.foxy)/maps` 确认字体已被加载。
+
+> 这是 Foxy 应用自己的配置，跟方案包无关。Foxy 升级或清除数据后设置可能丢失，届时按上面重设即可；字体源文件始终在方案目录 `fonts/ChaiPUA.ttf` 有备份。
 
 ## 三、通用说明
 
