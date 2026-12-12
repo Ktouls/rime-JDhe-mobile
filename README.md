@@ -71,6 +71,7 @@
 |---|---|---|
 | 打字 / 简拼 / 整句 | 直接输入小鹤双拼 + 形码 | 整句中补 2 位形码在形码后加 `o`，例如 `yzdmpnowfti` |
 | **实时拆分开关** | 有输入时按 **`` ` ``**（实体键盘 `Ctrl+i`） | 由 `lua/chaifen_toggle.lua` 控制，候选注释在 `不拆` / `扌斥` 间切换；想默认常开可把 `jde.schema.yaml` 里 `chaifen` 的 `reset: 0` 改为 `1` |
+| **分词键（简码拼接）** | 有输入时按 **Shift**（客户端需映射为 `Ctrl+i`）插入 `'` | 由 `lua/chaifen_toggle.lua` + `lua/moran_express_translator.lua` 控制：编码按 `'` 分段，短段查简词、长段查整句，拼成一个候选置顶 |
 | 拼音 / 双拼反查 | **空输入**时按 **`` ` ``** 再打拼音 | 候选统一显示 `[字根·形码]` |
 | 部件拆字反查 | `oiz` + 部件读音（**全拼**） | 用随包自带的 `radical_pinyin` 方案与词典，适合查生僻字（不再依赖某客户端内置词典） |
 | 关闭 `⌃` 简快码提示 | 改 `jde.schema.yaml` 的 `moran:` 段 | `quick_code_indicator` 置空，或 `enable_quick_code_hint: false` |
@@ -90,6 +91,7 @@
 | `cn_dicts/pinyin/{8105,41448,base,words,tencent,moe}.dict.yaml` | 整句模块化词库，单文件均 < 45 MB |
 | `cn_dicts/my_user.dict.yaml` | 用户词组 |
 | `lua/moran*.lua`、`lua/chaifen_toggle.lua`、`lua/zrmdb.txt` | 魔然核心脚本、手机端拆分开关、字根/辅码表 |
+| `lua/moran_express_translator.lua`、`lua/chaifen_toggle.lua` | 魔然整句翻译器（`'` 分段拼接简词/整句）+ 拆分开关与分词键 `Shift→'` |
 | `opencc/jdh_cf.json` / `opencc/jdh_cf.ocd2` | 官方简单鹤字根拆分词典 |
 | `fonts/ChaiPUA.ttf` | 拆分字体，供各客户端按 [clients/README.md](clients/README.md) 指定 |
 | `clients/` | 各手机客户端的字体/皮肤补丁与说明 |
@@ -103,6 +105,7 @@
 - 主方案 `jde` 改为**自包含**：随包自带 `radical_pinyin`（方案 + 词典），移除对 CyIME 内置资源的硬依赖，可在任意 librime 客户端部署。
 - `jde_fixed`、`jdh_sentence` 改为不依赖桌面 `config_base.yaml` 的独立编译方案；`jdh_sentence` 通过 `import_tables` 复用 `cn_dicts/pinyin/*`，避开 GitHub 50 MB 单文件限制。
 - 新增 `lua/chaifen_toggle.lua`（有输入按 `` ` `` 切换拆分、空输入按 `` ` `` 反查）。
+- 新增**分词键**：`chaifen_toggle.lua` 输入态按 Shift（映射为 `Ctrl+i`）插入 `'`；`moran_express_translator.lua` 按 `'` 分段，短段查主码表简词、长段查整句，拼接候选置顶（简词复用本仓库 `cn_dicts/jde/`，不引入外部词库）。
 - 新增 `clients/` 各端字体补丁与说明。
 
 **清洗（手机端兼容性修复）**

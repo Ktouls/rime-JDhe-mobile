@@ -155,6 +155,49 @@ function top.func(input, seg, env)
     local indicator = env.quick_code_indicator
     local suppress_smart = env.disable_sentence_candidates_upto >= input_len
 
+    -- ===== 整句'简码'整句'简码 分段拼接 =====
+    -- 整句词库不含简词(原版干净)；想用简词时按 Shift 插 ' 分段：
+    -- 每段先查整句再查简词，谁有词用谁；末尾段没打完就跳过，保留已拼部分。
+    if input:find("'", 1, true) then
+        local parts = {}
+        for seg_text in input:gmatch("([^']*)") do
+            if seg_text ~= "" then table.insert(parts, seg_text) end
+        end
+        if #parts > 1 then
+            local combined = ""
+            local ok = true
+            for i, piece in ipairs(parts) do
+                local text = nil
+                -- 短段(<=3字母)是简码：先查主码表fixed(与单打同序,urf=输入法首选)，smart兜底。
+                -- 长段是整句：先smart，再fixed兜底。
+                local order
+                if #piece <= 3 then
+                    order = {env.fixed, env.smart}
+                else
+                    order = {env.smart, env.fixed}
+                end
+                for _, tr in ipairs(order) do
+                    if tr then
+                        for c in moran.query_translation(tr, piece, seg, nil) do text = c.text; break end
+                    end
+                    if text then break end
+                end
+                if text then
+                    combined = combined .. text
+                else
+                    -- 末尾段可能还没打完，跳过它，保留已能拼好的部分，候选栏不空
+                    ok = false
+                end
+            end
+            if combined ~= "" then
+                local merged = Candidate("sentence", seg._start, seg._end, combined, "")
+                merged.quality = 1000
+                yield(merged)
+            end
+        end
+    end
+    -- ===== 分段拼接结束 =====
+
     -- 用戶尚未選過字時，調用碼表。
     local is_sentence_making = not (env.engine.context.input == input)
     if not is_sentence_making or env.quick_code_in_sentence_making then
