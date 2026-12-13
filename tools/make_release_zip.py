@@ -15,7 +15,7 @@ import os
 import sys
 import zipfile
 
-REPO = "/workspace/rime-JDhe-CyIME"
+REPO = "/workspace/rime-JDhe-mobile"
 FILES = [
     "README.md",
     "jde.schema.yaml",
@@ -43,6 +43,9 @@ FILES = [
     "lua/moran_ijrq_filter.lua",
     "lua/moran_pin.lua",
     "lua/moran_reorder_filter.lua",
+    "lua/english_spacing.lua",
+    "lua/english_split.lua",
+    "lua/en_freq.lua",
     "lua/zrmdb.txt",
     "opencc/jdh_cf.json",
     "opencc/jdh_cf.ocd2",
@@ -50,6 +53,13 @@ FILES = [
     "clients/README.md",
     "clients/trime.custom.yaml",
     "clients/xime.custom.yaml",
+    # English 方案 + 中英混输（melt_eng）
+    "english.dict.yaml",
+    "english.schema.yaml",
+    "melt_eng.dict.yaml",
+    "melt_eng.schema.yaml",
+    "en_dicts/en.dict.yaml",
+    "en_dicts/en_ext.dict.yaml",
 ]
 
 PACKAGES = [
