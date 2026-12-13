@@ -3,6 +3,17 @@
 > 本仓库是 **[rimeinn/rime-JDhe](https://github.com/rimeinn/rime-JDhe)**（GPL-3.0，码表作者：简单）的**移动端通用适配版**。
 > 保留上游全部打字核心（9.3.0 码表、魔然 Lua 引擎、小鹤飞键、OpenCC 实时拆分），做成**不依赖任何单一客户端内置资源**的自包含方案，可导入几乎所有基于 librime 的手机输入法。
 
+### 相对上游 rimeinn/rime-JDhe 的优化（速览）
+
+1. **全客户端通用 · 自包含**：随包自带 `radical_pinyin` 部件拆字方案与字体，不再依赖 CyIME 内置资源；Trime/同文、小狐狸 Foxy、Hamster、iRime、fcitx5 Android 等所有 librime 客户端通用，附各端字体补丁（`clients/`）。
+2. **词库清洗，修复错字抢候选**：移除 **14,111 条** PC 端 `①` 占位词条（四码首选不再被 ① 抢占，如 `marw`）；剔除 165 条残缺词条，整句库清理 152 条残缺 + 7 条大写编码，补齐 **19 组**小鹤飞键、恢复用户调频；二/三码的正规 `①` 候选位保留（`oyy → ① Ⅰ ㊀`）。
+3. **分词键**：中文整句里打简词时按 Shift（映射为 `Ctrl+i`）插入 `'` 分段（`整句'简码'整句`），短段查主码表简词、长段查整句，简码不再乱蹦。
+4. **English 英文方案**：连写英文自动切分（`helloworld` → `hello world`）+ 词组间自动空格，74 万词库。
+5. **中英混输**：中文方案里直接打英文（≥4 字母或含大写）即出英文候选并带补充码，无需切换方案。
+6. **精简桌面资产**：剔除上游桌面专用配置（`tiger.*`/`weasel.yaml`/`squirrel.yaml`/`.gram` 等），全仓单文件最大 43.6 MB，低于 GitHub 50 MB 警告线。
+
+方案 id 仍为 `jde`、显示名「简单鹤」，打法与上游一致，老用户零学习成本。详细改动见[第六节](#六相对上游做了哪些改动)。
+
 [![Release](https://img.shields.io/github/v/release/Ktouls/rime-JDhe-mobile?label=release)](https://github.com/Ktouls/rime-JDhe-mobile/releases)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 [![Fork of rime-JDhe](https://img.shields.io/badge/fork-rimeinn%2Frime--JDhe-informational)](https://github.com/rimeinn/rime-JDhe)
