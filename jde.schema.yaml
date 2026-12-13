@@ -16,6 +16,7 @@ schema:
     - jdh_sentence
     - jde_pinyin
     - radical_pinyin
+    - melt_eng
 
 switches:
   - name: ascii_mode
@@ -42,6 +43,7 @@ engine:
   segmentors:
     - ascii_segmentor
     - matcher
+    - matcher@recognizer_secondary
     - affix_segmentor@pinyin_lookup
     - affix_segmentor@radical_lookup
     - abc_segmentor
@@ -53,6 +55,7 @@ engine:
     - table_translator@radical_lookup
     - lua_translator@*moran_express_translator@with_reorder
     - lua_translator@*moran_pin*panacea_translator
+    - table_translator@melt_eng
   filters:
     - lua_filter@*moran_reorder_filter
     - lua_filter@*moran_ijrq_filter
@@ -148,6 +151,7 @@ recognizer:
   patterns:
     pinyin_lookup: "^`[a-z]*'?$"
     radical_lookup: "^oiz[a-z]*'?$"
+    english: '(^[A-Za-z]{4}[A-Za-z]*)|(^[A-Z][A-Za-z]*)|(^[a-z][A-Z][a-zA-Z]*)|(^[a-z][a-z][A-Z][a-zA-Z]*)'
 
 # 反查前缀：`
 pinyin_lookup:
@@ -180,3 +184,18 @@ jde_rev:
   comment_format:
     - 'xform/^.*?\[([^]]+)\]([a-z]+).*$/[$1·$2]/'
     - 'xform/^[a-z]+$//'
+
+# 中英混输：英文翻译器（输入≥4英文字母或含大写时触发）
+melt_eng:
+  tag: english
+  dictionary: melt_eng
+  enable_sentence: false
+  enable_user_dict: false
+  initial_quality: 0
+  comment_format:
+    - xform/.*\/\/
+
+# 中英混输识别：输入≥4英文字母或含大写时，标记为 english 段交给 melt_eng
+recognizer_secondary:
+  patterns:
+    english: '(^[A-Za-z]{4}[A-Za-z]*)|(^[A-Z][A-Za-z]*)|(^[a-z][A-Z][a-zA-Z]*)|(^[a-z][a-z][A-Z][a-zA-Z]*)'

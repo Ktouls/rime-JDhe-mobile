@@ -55,6 +55,8 @@
 4. 在客户端里点**重新部署**。首次编译全量整句词库（约 80 MB）需数十秒，期间无进度条属正常，请勿强杀进程。
 5. 在「方案列表 / 输入方案」里**只启用「简单鹤」**。`jde_fixed`、`jdh_sentence`、`jde_pinyin`、`radical_pinyin` 都是被依赖的内部方案，不要单独启用。
 
+> `english` 是**可选的独立英文方案**（中英混输已内置在「简单鹤」中，不启用 English 也能夹英文）。需要纯英文键盘时再启用它。
+
 **本包不含 `default.yaml`**，刻意避免覆盖各客户端的全局方案列表与开关。把「简单鹤」加入方案列表请用客户端界面设置，或在 `default.custom.yaml` 里 `patch: schema_list`。
 
 ---
@@ -76,6 +78,8 @@
 | 部件拆字反查 | `oiz` + 部件读音（**全拼**） | 用随包自带的 `radical_pinyin` 方案与词典，适合查生僻字（不再依赖某客户端内置词典） |
 | 关闭 `⌃` 简快码提示 | 改 `jde.schema.yaml` 的 `moran:` 段 | `quick_code_indicator` 置空，或 `enable_quick_code_hint: false` |
 | 造词 | 输入 `//` | 魔然 `panacea` 加词 |
+| **中英混输**（简单鹤方案内） | 中文态直接打英文（≥4 字母或含大写） | 由 `melt_eng` 翻译器出英文候选并带补充码提示，如打 `hello`；短字母不触发，避免干扰拼音 |
+| **English 方案** | 方案列表切到 `English` | 纯英文输入：直输 + 单词补全；连写英文（`helloworld`）自动切成 `hello world`，词组间自动空格（`english_split.lua` + `en_freq.lua`） |
 
 ---
 
@@ -92,6 +96,9 @@
 | `cn_dicts/my_user.dict.yaml` | 用户词组 |
 | `lua/moran*.lua`、`lua/chaifen_toggle.lua`、`lua/zrmdb.txt` | 魔然核心脚本、手机端拆分开关、字根/辅码表 |
 | `lua/moran_express_translator.lua`、`lua/chaifen_toggle.lua` | 魔然整句翻译器（`'` 分段拼接简词/整句）+ 拆分开关与分词键 `Shift→'` |
+| `english.schema.yaml` / `english.dict.yaml` | 独立 English 方案（74 万词），连写自动切分 + 连续输入自动空格 |
+| `lua/english_split.lua`、`lua/english_spacing.lua`、`lua/en_freq.lua` | 英文连写分词（词频 DP）+ 前导空格；词频表从 `english.dict.yaml` 提取 |
+| `melt_eng.dict.yaml` / `melt_eng.schema.yaml`、`en_dicts/` | 简单鹤方案内的中英混输英文翻译器与词库 |
 | `opencc/jdh_cf.json` / `opencc/jdh_cf.ocd2` | 官方简单鹤字根拆分词典 |
 | `fonts/ChaiPUA.ttf` | 拆分字体，供各客户端按 [clients/README.md](clients/README.md) 指定 |
 | `clients/` | 各手机客户端的字体/皮肤补丁与说明 |
@@ -116,7 +123,7 @@
 - 拆分注释格式统一为 `[字根·形码]`。
 
 **清理（桌面端专用，手机用不到）**
-- 删除上游桌面入口与附属资产：`tiger.*`、`stroke.*`、`default.yaml`、`squirrel.yaml`、`weasel.yaml`、`config_*.yaml`、`*.gram`、`predict.db`、`ico/`、`en_dicts/`、`melt_eng.*`、`pinyin.*`、`reverse_pinyin.*`、`charset.*` 及桌面 Lua 脚本。需要这些请用上游仓库。
+- 删除上游桌面入口与附属资产：`tiger.*`、`stroke.*`、`default.yaml`、`squirrel.yaml`、`weasel.yaml`、`config_*.yaml`、`*.gram`、`predict.db`、`ico/`、`pinyin.*`、`reverse_pinyin.*`、`charset.*` 及桌面 Lua 脚本（`en_dicts/`、`melt_eng.*` 最初一并移除，后为**中英混输**重新加回并精简为常用英文词表）。需要这些请用上游仓库。
 
 **工程**
 - 主方案沿用上游 id `jde` 与显示名「简单鹤」，但**同名不同内容**：本仓库的 `jde.schema.yaml` 是移动端通用入口，上游桌面版未保留。
